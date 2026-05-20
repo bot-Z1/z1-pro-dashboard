@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات - Z1 Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .setting-card {
+            background: #16213e;
+            padding: 25px;
+            border-radius: 15px;
+        }
+        .setting-card h3 {
+            color: #e94560;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #1a1a2e;
+        }
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+        .setting-row label {
+            font-weight: bold;
+        }
+        .toggle {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #1a1a2e;
+            border-radius: 26px;
+            transition: 0.4s;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: 0.4s;
+        }
+        input:checked + .slider {
+            background: #e94560;
+        }
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+        .input-field {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: #1a1a2e;
+            color: #fff;
+            width: 150px;
+            font-size: 14px;
+        }
+        .save-btn {
+            background: #2ecc71;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .save-btn:hover {
+            background: #27ae60;
+        }
+        .danger-btn {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        .danger-btn:hover {
+            background: #c0392b;
+        }
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: bold;
+            display: none;
+            z-index: 1000;
+        }
+        .toast.success {
+            background: #2ecc71;
+        }
+        .toast.error {
+            background: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-crown"></i>
+            <span>Z1 Pro</span>
+        </div>
+        <nav>
+            <a href="/" onclick="showSection('home')">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="#" onclick="showSection('settings')" class="active">
+                <i class="fas fa-cog"></i>
+                <span>إعدادات المالك</span>
+            </a>
+            <a href="#" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>خروج</span>
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1><i class="fas fa-cog"></i> إعدادات المالك</h1>
+            <div class="status">
+                <span class="online"><i class="fas fa-check-circle"></i> مسجل الدخول</span>
+            </div>
+        </header>
+
+        <div id="settings" class="section active">
+            <div class="settings-grid">
+                <div class="setting-card">
+                    <h3><i class="fas fa-robot"></i> إعدادات البوت</h3>
+                    <div class="setting-row">
+                        <label>اسم البوت</label>
+                        <input type="text" class="input-field" id="bot_name" value="Z1 Pro">
+                    </div>
+                    <div class="setting-row">
+                        <label>البادئة</label>
+                        <input type="text" class="input-field" id="prefix" value="!" style="width: 80px; text-align: center;">
+                    </div>
+                    <div class="setting-row">
+                        <label>اللغة</label>
+                        <select class="input-field" id="language">
+                            <option value="ar">العربية</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-card">
+                    <h3><i class="fas fa-toggle-on"></i> التحكم بالأنظمة</h3>
+                    <div class="setting-row">
+                        <label>نظام الترحيب</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="welcome_enabled" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <label>نظام الاقتصاد</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="economy_enabled" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <label>نظام الموسيقى</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="music_enabled" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <label>نظام الحماية</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="protection_enabled" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="setting-card">
+                    <h3><i class="fas fa-database"></i> إدارة البيانات</h3>
+                    <p style="color: #888; margin-bottom: 15px;">احذر! هذا الإجراء لا يمكن التراجع عنه</p>
+                    <button class="danger-btn" onclick="resetData()">
+                        <i class="fas fa-trash"></i> مسح كل البيانات
+                    </button>
+                </div>
+
+                <div class="setting-card">
+                    <h3><i class="fas fa-info-circle"></i> معلومات البوت</h3>
+                    <div class="setting-row">
+                        <label>رقم التعريف (ID)</label>
+                        <span style="color: #e94560;">1379265753877975182</span>
+                    </div>
+                    <div class="setting-row">
+                        <label>الإصدار</label>
+                        <span style="color: #2ecc71;">v2.0 Pro</span>
+                    </div>
+                    <div class="setting-row">
+                        <label>عدد الأوامر</label>
+                        <span style="color: #f1c40f;">153 أمر</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="save-btn" onclick="saveSettings()">
+                <i class="fas fa-save"></i> حفظ الإعدادات
+            </button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type;
+            toast.style.display = 'block';
+            setTimeout(() => toast.style.display = 'none', 3000);
+        }
+
+        function logout() {
+            window.location.href = '/logout';
+        }
+
+        async function loadSettings() {
+            const response = await fetch('/api/owner/settings');
+            const data = await response.json();
+            document.getElementById('bot_name').value = data.bot_name || 'Z1 Pro';
+            document.getElementById('prefix').value = data.prefix || '!';
+            document.getElementById('language').value = data.language || 'ar';
+            document.getElementById('welcome_enabled').checked = data.welcome_enabled !== false;
+            document.getElementById('economy_enabled').checked = data.economy_enabled !== false;
+            document.getElementById('music_enabled').checked = data.music_enabled !== false;
+            document.getElementById('protection_enabled').checked = data.protection_enabled !== false;
+        }
+
+        async function saveSettings() {
+            const settings = {
+                bot_name: document.getElementById('bot_name').value,
+                prefix: document.getElementById('prefix').value,
+                language: document.getElementById('language').value,
+                welcome_enabled: document.getElementById('welcome_enabled').checked,
+                economy_enabled: document.getElementById('economy_enabled').checked,
+                music_enabled: document.getElementById('music_enabled').checked,
+                protection_enabled: document.getElementById('protection_enabled').checked
+            };
+            const response = await fetch('/api/owner/update_settings', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(settings)
+            });
+            const result = await response.json();
+            if (result.status === 'ok') {
+                showToast('✅ تم حفظ الإعدادات بنجاح', 'success');
+            } else {
+                showToast('❌ خطأ في الحفظ', 'error');
+            }
+        }
+
+        async function resetData() {
+            if (confirm('هل أنت متأكد من مسح كل البيانات؟ لا يمكن التراجعة!')) {
+                const response = await fetch('/api/owner/reset_data', {method: 'POST'});
+                const result = await response.json();
+                if (result.status === 'ok') {
+                    showToast('✅ تم مسح البيانات', 'success');
+                } else {
+                    showToast('❌ خطأ', 'error');
+                }
+            }
+        }
+
+        loadSettings();
+    </script>
+</body>
+</html>
